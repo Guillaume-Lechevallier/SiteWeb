@@ -93,7 +93,7 @@ def build() -> None:
     pdf = canvas.Canvas(str(OUTPUT), pagesize=A4, pageCompression=1)
     pdf.setTitle("CV - Guillaume Lechevallier")
     pdf.setAuthor("Guillaume Lechevallier")
-    pdf.setSubject("Développeur Full-Stack Python / Angular - alternance Master 2 SUPINFO")
+    pdf.setSubject("Développeur Full-Stack Python / Angular - stage de 6 mois Master 2 SUPINFO")
 
     width, height = A4
     left, right = 42, width - 42
@@ -110,7 +110,7 @@ def build() -> None:
     pdf.drawString(left, height - 68, "Développeur Full-Stack Python / Angular | Automatisation & IA")
     pdf.setFillColor(PINK)
     pdf.setFont("CV-Bold", 9)
-    pdf.drawString(left, height - 87, "Recherche d'alternance - Master 2 SUPINFO")
+    pdf.drawString(left, height - 87, "Recherche de stage de 6 mois - Master 2 SUPINFO")
     pdf.setFillColor(MUTED)
     pdf.setFont("CV-Regular", 8.7)
     pdf.drawString(left, height - 107, "Caen / L'Aigle · Permis B")
@@ -121,7 +121,7 @@ def build() -> None:
         pdf,
         "Développeur polyvalent, actuellement chez C.A.E.N. Training et en Master 2 à SUPINFO. "
         "Je conçois, développe, déploie et maintiens des applications complètes, de l'interface aux API et à l'infrastructure. "
-        "Je recherche une nouvelle entreprise d'accueil pour terminer mon alternance.",
+        "Je recherche un stage de 6 mois dans le cadre de mon Master 2 à SUPINFO.",
         left, y, content_width, size=9.8, leading=15, color=NAVY,
     )
 
