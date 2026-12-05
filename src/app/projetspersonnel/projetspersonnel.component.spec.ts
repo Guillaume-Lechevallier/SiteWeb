@@ -21,4 +21,11 @@ describe('ProjetspersonnelComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('présente AliColis et ses deux liens publics', () => {
+    const alicolis = component.projects.find(project => project.name === 'AliColis');
+    expect(alicolis?.links?.map(link => link.url)).toContain('https://github.com/Guillaume-Lechevallier/AliColis-Suivi-AliExpress');
+    expect(alicolis?.links?.map(link => link.url)).toContain('https://alicolis.lechevallier-guillaume.com/');
+    expect(fixture.nativeElement.textContent).toContain('AliColis');
+  });
 });

@@ -5,6 +5,7 @@
         <div>
           <p class="project-eyebrow" *ngIf="project.featured">Projet mis en avant · {{ project.featured }}</p>
           <h3>{{ project.name }}</h3>
+          <p class="project-period" *ngIf="project.period">{{ project.period }}</p>
         </div>
         <span class="project-status" *ngIf="project.status">{{ project.status }}</span>
       </header>
@@ -45,6 +46,9 @@
         <p class="project-caption" *ngIf="additionalImage.caption">{{ additionalImage.caption }}</p>
       </div>
       <p class="project-link-note" *ngIf="project.linkLabel">{{ project.linkLabel }}</p>
+      <nav class="project-links" *ngIf="project.links" [attr.aria-label]="'Liens du projet ' + project.name">
+        <a *ngFor="let link of project.links" [href]="link.url" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+      </nav>
     </article>
   </mat-tab>
 </mat-tab-group>

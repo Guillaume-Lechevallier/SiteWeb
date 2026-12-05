@@ -4,6 +4,7 @@ import { MatTab, MatTabGroup } from '@angular/material/tabs';
 
 interface ProjectItem {
   name: string;
+  period?: string;
   objective: string;
   features: string[];
   stack: string[];
@@ -15,7 +16,13 @@ interface ProjectItem {
   additionalImages?: ProjectImage[];
   linkLabel?: string;
   linkUrl?: string;
+  links?: ProjectLink[];
   featured?: string;
+}
+
+interface ProjectLink {
+  label: string;
+  url: string;
 }
 
 interface ProjectImage {
@@ -38,6 +45,25 @@ export class ProjetspersonnelComponent {
   }
 
   readonly projects: ProjectItem[] = [
+    {
+      name: 'AliColis',
+      period: 'Projet personnel · Décembre 2026',
+      objective: 'Centraliser le suivi des commandes AliExpress et retrouver rapidement les colis attendus.',
+      features: [
+        'Regroupement des colis par date de livraison estimée et notifications lors des changements de statut.',
+        'Synchronisation en arrière-plan à partir de la session AliExpress existante, sans ouvrir d’onglet visible.',
+        'Stockage local des commandes et prise en charge des dates multilingues.',
+        'Site d’assistance HTTPS avec formulaire de contact et politique de confidentialité.'
+      ],
+      stack: ['JavaScript', 'HTML', 'CSS', 'Chrome Extensions Manifest V3', 'API Chrome', 'Python', 'Docker', 'Caddy'],
+      role: 'Conception et développement de l’extension Chrome, automatisation de la synchronisation et déploiement du site d’assistance.',
+      featured: 'Automatisation',
+      links: [
+        { label: 'Code source GitHub', url: 'https://github.com/Guillaume-Lechevallier/AliColis-Suivi-AliExpress' },
+        { label: 'Site AliColis', url: 'https://alicolis.lechevallier-guillaume.com/' },
+        { label: 'Politique de confidentialité', url: 'https://alicolis.lechevallier-guillaume.com/confidentialite' }
+      ]
+    },
     {
       name: 'Détection varroas (IA)',
       objective: 'Automatiser le comptage de varroas sur des feuilles graissées pour contribuer au suivi sanitaire des ruches.',
