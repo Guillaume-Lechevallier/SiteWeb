@@ -24,6 +24,11 @@
               "src/favicon.ico",
               "src/assets",
               {
+                "glob": "**/*",
+                "input": "src/drive",
+                "output": "/drive"
+              },
+              {
                 "glob": "robots.txt",
                 "input": "src",
                 "output": "/"

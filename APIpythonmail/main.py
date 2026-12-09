@@ -13,10 +13,13 @@ import logging
 import os
 import re
 import smtplib
+import uuid
+from datetime import datetime, timezone
 from email.message import EmailMessage
+from pathlib import Path
 from typing import Any
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 from dotenv import load_dotenv
 
@@ -24,6 +27,10 @@ from dotenv import load_dotenv
 load_dotenv()
 app = Flask(__name__)
 CORS(app, resources={r"/sendmail": {"origins": "*"}})
+
+DRIVE_DIRECTORY = Path(os.getenv("DRIVE_DIRECTORY", "/data/drive"))
+DRIVE_MAX_BYTES = 250 * 1024 * 1024
+app.config["MAX_CONTENT_LENGTH"] = DRIVE_MAX_BYTES
 
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
 logger = logging.getLogger(__name__)
@@ -34,6 +41,30 @@ MAX_MESSAGE_LENGTH = 10_000
 
 def _setting(name: str, default: str = "") -> str:
     return os.getenv(name, default).strip()
+
+
+def _drive_files() -> list[dict[str, Any]]:
+    DRIVE_DIRECTORY.mkdir(parents=True, exist_ok=True)
+    files = []
+    for path in DRIVE_DIRECTORY.iterdir():
+        if not path.is_file() or path.name.startswith("."):
+            continue
+        stat = path.stat()
+        files.append({
+            "name": path.name,
+            "size": stat.st_size,
+            "modified": datetime.fromtimestamp(stat.st_mtime, timezone.utc).isoformat(),
+            "url": f"/api/drive/download/{path.name}",
+        })
+    return sorted(files, key=lambda item: item["name"].lower())
+
+
+def _safe_drive_name(filename: str) -> str:
+    base = Path(filename or "fichier").name.strip()
+    base = re.sub(r"[^\w .()\[\]-]", "_", base, flags=re.UNICODE)
+    base = re.sub(r"\s+", " ", base).strip(" .") or "fichier"
+    stem, suffix = Path(base).stem, Path(base).suffix
+    return f"{stem[:120]}-{uuid.uuid4().hex[:8]}{suffix[:20]}"
 
 
 def _decode_message(value: str) -> str:
@@ -148,6 +179,37 @@ def _send_contact_emails(payload: dict[str, str]) -> None:
 @app.get("/health")
 def health():
     return jsonify({"status": "ok"})
+
+
+@app.get("/drive/files")
+def drive_files():
+    return jsonify({"files": _drive_files()})
+
+
+@app.post("/drive/upload")
+def drive_upload():
+    uploaded = request.files.getlist("files")
+    if not uploaded:
+        return jsonify({"error": "Aucun fichier reçu."}), 400
+
+    DRIVE_DIRECTORY.mkdir(parents=True, exist_ok=True)
+    saved = []
+    for file in uploaded:
+        if not file or not file.filename:
+            continue
+        filename = _safe_drive_name(file.filename)
+        destination = DRIVE_DIRECTORY / filename
+        file.save(destination)
+        saved.append(filename)
+
+    if not saved:
+        return jsonify({"error": "Aucun fichier valide reçu."}), 400
+    return jsonify({"files": _drive_files(), "uploaded": saved}), 201
+
+
+@app.get("/drive/download/<path:filename>")
+def drive_download(filename: str):
+    return send_from_directory(DRIVE_DIRECTORY, filename, as_attachment=True)
 
 
 @app.route("/sendmail", methods=["GET", "POST", "OPTIONS"])

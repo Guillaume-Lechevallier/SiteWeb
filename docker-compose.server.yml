@@ -9,6 +9,8 @@ services:
       - cv-api
     ports:
       - "127.0.0.1:4300:80"
+    volumes:
+      - ./drive-data:/data/drive
   cv-api:
     build:
       context: .
