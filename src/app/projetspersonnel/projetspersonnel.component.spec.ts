@@ -28,4 +28,10 @@ describe('ProjetspersonnelComponent', () => {
     expect(alicolis?.links?.map(link => link.url)).toContain('https://alicolis.lechevallier-guillaume.com/');
     expect(fixture.nativeElement.textContent).toContain('AliColis');
   });
+
+  it('affiche CTFLink comme première réalisation visible', () => {
+    expect(fixture.nativeElement.querySelector('.mat-mdc-tab-labels')?.textContent).toContain('CTFLink');
+    expect(fixture.nativeElement.querySelector('.project-header h3')?.textContent).toContain('CTFLink');
+    expect(component.projects.some(project => project.name === 'Quizzzzz')).toBeFalse();
+  });
 });

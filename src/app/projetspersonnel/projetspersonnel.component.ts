@@ -46,6 +46,18 @@ export class ProjetspersonnelComponent {
 
   readonly projects: ProjectItem[] = [
     {
+      name: 'CTFLink',
+      objective: 'Faire évoluer une plateforme métier pour le suivi des formations.',
+      features: [
+        'Interfaces pour les équipes, les apprenants et les tuteurs.',
+        'Développement des services et des API de l’application.',
+        'Déploiement et maintenance de la plateforme.'
+      ],
+      stack: ['Angular', 'Python', 'Flask', 'MySQL', 'API REST'],
+      role: 'Développement et maintenance des fonctionnalités front-end et back-end dans le cadre de mon poste chez C.A.E.N. Training.',
+      featured: 'Full-Stack'
+    },
+    {
       name: 'AliColis',
       period: 'Projet personnel · Décembre 2026',
       objective: 'Centraliser le suivi des commandes AliExpress et retrouver rapidement les colis attendus.',
