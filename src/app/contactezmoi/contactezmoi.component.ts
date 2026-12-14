@@ -19,6 +19,7 @@ export class ContactezmoiComponent {
   value3 = '';
   textebouton = 'Envoyer';
   statusMessage = '';
+  statusIsSuccess = false;
   showEmailFallback = false;
 
   get fallbackEmailUrl(): string {
@@ -33,6 +34,7 @@ export class ContactezmoiComponent {
 
   sendRequest() {
     this.statusMessage = '';
+    this.statusIsSuccess = false;
     this.showEmailFallback = false;
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     const body = {
@@ -48,8 +50,9 @@ export class ContactezmoiComponent {
           response = JSON.stringify(response);
           response = JSON.parse(response).response;
           this.statusMessage = response;
+          this.statusIsSuccess = response === 'Envoyé !';
 
-          if (response === 'Envoyé !') {
+          if (this.statusIsSuccess) {
             this.value1 = '';
             this.value2 = '';
             this.value3 = '';

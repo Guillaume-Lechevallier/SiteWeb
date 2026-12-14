@@ -27,7 +27,7 @@
     <button mat-raised-button color="primary" type="submit">
       {{ textebouton }}
     </button>
-    <span class="contact-status" *ngIf="statusMessage" role="status" aria-live="polite">{{ statusMessage }}</span>
+    <span class="contact-status" [class.contact-status--success]="statusIsSuccess" *ngIf="statusMessage" role="status" aria-live="polite">{{ statusMessage }}</span>
     <a class="contact-fallback" *ngIf="showEmailFallback" [href]="fallbackEmailUrl">Ouvrir mon e-mail avec ce message</a>
   </form>
 
