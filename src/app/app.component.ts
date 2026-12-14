@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, HostListener, Inject, PLATFORM_ID } from '@angular/core';
+import { AfterViewInit, Component, HostBinding, HostListener, Inject, PLATFORM_ID } from '@angular/core';
 import { MatToolbar } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { isPlatformBrowser, NgFor } from '@angular/common';
@@ -9,6 +9,7 @@ import { CompetenceComponent } from './competence/competence.component';
 import { ProjetspersonnelComponent } from './projetspersonnel/projetspersonnel.component';
 import { InfocomplementaireComponent } from './infocomplementaire/infocomplementaire.component';
 import { ContactezmoiComponent } from './contactezmoi/contactezmoi.component';
+import { Router, RouterOutlet } from '@angular/router';
 
 interface SectionLink {
   id: string;
@@ -28,7 +29,8 @@ interface SectionLink {
     CompetenceComponent,
     ProjetspersonnelComponent,
     InfocomplementaireComponent,
-    ContactezmoiComponent
+    ContactezmoiComponent,
+    RouterOutlet
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
@@ -48,6 +50,7 @@ export class AppComponent implements AfterViewInit {
   ];
 
   activeSection = this.sections[0].id;
+  @HostBinding('class.special-route') specialRoute = false;
   private readonly isBrowser: boolean;
   private readonly gridInputCapture = (event: MouseEvent) => {
     if (event.button !== 0) {
@@ -57,8 +60,12 @@ export class AppComponent implements AfterViewInit {
     this.handleGridClick(event);
   };
 
-  constructor(@Inject(PLATFORM_ID) platformId: object) {
+  constructor(@Inject(PLATFORM_ID) platformId: object, router: Router) {
     this.isBrowser = isPlatformBrowser(platformId);
+    this.specialRoute = router.url !== '/';
+    router.events.subscribe(() => {
+      this.specialRoute = router.url !== '/';
+    });
   }
 
   ngAfterViewInit() {

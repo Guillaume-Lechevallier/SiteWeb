@@ -1,4 +1,5 @@
-<div class="app-shell">
+<router-outlet></router-outlet>
+<div class="app-shell" [style.display]="specialRoute ? 'none' : null">
   <div class="sa-grid-backdrop" data-sa-grid-backdrop="true" aria-hidden="true">
     <div class="sa-grid-lines"></div>
     <div class="sa-grid-curve">
