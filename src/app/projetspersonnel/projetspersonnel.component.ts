@@ -147,14 +147,6 @@ export class ProjetspersonnelComponent {
       featured: 'Full-Stack'
     },
     {
-      name: 'Quizzzzz',
-      objective: 'Fournir un service public de quiz rattaché à ShopAlerte, tout en séparant son interface du cœur de gestion commerçant.',
-      features: ['Service accessible depuis un sous-domaine dédié.', 'Publication derrière un reverse proxy.', 'HTTPS automatique, compression et vérification de l’accès public.'],
-      stack: ['Web', 'Docker', 'Caddy', 'HTTPS / Let’s Encrypt'],
-      role: 'Développement du service et administration de sa publication.',
-      featured: 'Déploiement'
-    },
-    {
       name: 'Ren’Py Live Translator',
       objective: 'Traduire localement les textes de jeux narratifs Ren’Py au moment où ils sont affichés.',
       features: ['Interception et remplacement progressif des textes.', 'Cache JSON partageable.', 'Traductions en arrière-plan sans bloquer le jeu.', 'Conservation des balises, variables et corrections manuelles.'],
